@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KenyaVisaPro | Kenya eTA Visa Application Service</title>
+<meta name="description" content="Fast Kenya eTA visa processing. Standard 24 hours, Express 8 hours. Secure online application.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#9B1C1C;--red-dark:#7B0000;--gold:#D4A017;--cream:#FAF7F2;--green:#1A3C2A;--dark:#1C1C1C;--gray:#5A5A5A;--border:#E0D8CC}
+body{font-family:'Inter',sans-serif;color:var(--dark);line-height:1.6}
+.container{max-width:1100px;margin:0 auto;padding:0 1.5rem}
+a{text-decoration:none;color:inherit}
+
+nav{background:#fff;border-bottom:1px solid var(--border);padding:.75rem 0;position:sticky;top:0;z-index:100}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Playfair Display',serif;font-weight:700;font-size:1.25rem;display:flex;align-items:center;gap:.5rem}
+.logo span{background:var(--red);color:#fff;width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.nav-links{display:flex;gap:1.5rem;align-items:center}
+.nav-links a{font-size:.85rem;font-weight:500;color:var(--gray)}
+.nav-links a:hover{color:var(--red)}
+.nav-cta{background:var(--red);color:#fff;padding:.5rem 1.25rem;border-radius:6px;font-size:.85rem;font-weight:600}
+
+.hero{position:relative;min-height:90vh;display:flex;align-items:center}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=1920&q=80') center/cover}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(27,12,12,.7) 0%,rgba(27,12,12,.4) 60%,rgba(10,30,20,.55) 100%)}
+.hero .container{position:relative;z-index:2;display:grid;grid-template-columns:1fr 300px;gap:3rem;align-items:center}
+.hero-label{display:inline-flex;align-items:center;gap:.4rem;background:rgba(212,160,23,.2);border:1px solid rgba(212,160,23,.4);color:var(--gold);font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.35rem .8rem;border-radius:4px;margin-bottom:1rem;width:fit-content}
+.hero h1{font-family:'Playfair Display',serif;font-size:3.2rem;font-weight:900;color:#fff;line-height:1.1;margin-bottom:1rem}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{color:rgba(255,255,255,.85);font-size:1rem;max-width:480px;margin-bottom:1.5rem}
+.hero-badges{display:flex;gap:.75rem;margin-bottom:2rem;flex-wrap:wrap}
+.hero-badge{display:flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.9);font-size:.8rem;padding:.4rem .9rem;border-radius:20px}
+.hero-btn{background:var(--gold);color:var(--green);padding:.85rem 1.5rem;border-radius:8px;font-weight:700;font-size:.9rem;display:inline-flex;align-items:center;gap:.5rem}
+.hero-btn:hover{background:#e5b015}
+.hero-outline{color:#fff;border:1.5px solid rgba(255,255,255,.4);padding:.75rem 1.25rem;border-radius:8px;font-weight:500;font-size:.85rem;margin-left:.75rem}
+
+.price-card{background:rgba(250,247,242,.97);border-radius:16px;padding:1.5rem;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.price-card h3{font-size:.85rem;font-weight:700;color:var(--red);margin-bottom:1rem}
+.price-row{display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--border);font-size:.85rem}
+.price-row .l{color:var(--gray)}
+.price-row .v{font-weight:700}
+.price-row .v.red{color:var(--red)}
+
+.trust{background:var(--green);padding:1rem 0}
+.trust .container{display:flex;align-items:center;justify-content:center;gap:2.5rem;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:.5rem;color:rgba(255,255,255,.85);font-size:.8rem;font-weight:500}
+
+.section{padding:4rem 0}
+.section-header{text-align:center;margin-bottom:2.5rem}
+.label{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:.5rem}
+h2{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;margin-bottom:.5rem}
+.section-header p{color:var(--gray);max-width:500px;margin:0 auto;font-size:.9rem}
+
+.apply{background:var(--cream)}
+.form-box{background:#fff;border-radius:12px;padding:2rem;border:1.5px solid var(--border);max-width:800px;margin:0 auto}
+.form-box h3{font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:.25rem}
+.form-box > p{color:var(--gray);font-size:.85rem;margin-bottom:1.25rem}
+.field{margin-bottom:.75rem}
+.field label{display:block;font-size:.75rem;font-weight:600;margin-bottom:.25rem}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--border);border-radius:6px;padding:.6rem .75rem;font-size:.8rem;font-family:inherit}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--red)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.submit-btn{background:var(--red);color:#fff;border:none;padding:.75rem;border-radius:6px;font-weight:700;font-size:.85rem;cursor:pointer;width:100%}
+.submit-btn:hover{background:var(--red-dark)}
+.submit-btn:disabled{opacity:.6}
+.file-box{border:2px dashed var(--border);border-radius:8px;padding:1.25rem;text-align:center;cursor:pointer;transition:border-color .2s;background:var(--cream);margin-bottom:.5rem}
+.file-box:hover{border-color:var(--red)}
+.file-box input{display:none}
+.file-box strong{display:block;color:var(--dark);margin-bottom:.25rem;font-size:.9rem}
+.file-box span{font-size:.8rem;color:var(--gray)}
+.file-name{font-size:.8rem;color:var(--dark);padding:.2rem 0}
+.sec{border-bottom:1px solid var(--border);margin-bottom:1.25rem;padding-bottom:1.25rem}
+.sec:last-child{border:none;margin-bottom:0;padding-bottom:0}
+.sec h4{font-size:.85rem;font-weight:700;color:var(--red);margin-bottom:.75rem}
+.pay-box{background:#f0fdf4;border:1.5px solid #86efac;border-radius:8px;padding:1rem;text-align:center;margin-top:1rem;display:none}
+.pay-box.show{display:block}
+.pay-box p{font-size:.85rem;margin-bottom:.75rem}
+.pay-btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--red);color:#fff;padding:.85rem 1.5rem;border-radius:8px;font-weight:700;font-size:.9rem}
+.pay-btn:hover{background:var(--red-dark)}
+
+.services{background:var(--cream)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem}
+.card{background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:1.5rem;position:relative;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.08)}
+.card.hot{border-color:var(--red);border-width:2px}
+.badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .9rem;border-radius:20px}
+.card h3{font-size:.95rem;font-weight:700;margin:.75rem 0 .25rem}
+.card .d{font-size:.8rem;color:var(--gray);margin-bottom:.75rem}
+.price{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--red);margin-bottom:.1rem}
+.price sup{font-size:1rem}
+.time{font-size:.75rem;color:var(--gray);margin-bottom:1rem}
+.card ul{list-style:none;margin-bottom:1.25rem;font-size:.8rem}
+.card ul li{padding:.3rem 0;display:flex;align-items:center;gap:.5rem}
+.card ul li::before{content:"✓";color:var(--green);font-weight:700}
+.card a{display:block;text-align:center;background:var(--cream);border:1.5px solid var(--border);color:var(--red);padding:.6rem;border-radius:8px;font-weight:600;font-size:.8rem}
+.card a:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.hot a{background:var(--red);color:#fff}
+
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;text-align:center}
+.step{padding:1rem}
+.step .num{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-family:'Playfair Display',serif;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto .75rem;font-size:.9rem}
+.step h4{font-size:.85rem;margin-bottom:.25rem}
+.step p{font-size:.75rem;color:var(--gray)}
+
+.faq-item{border:1.5px solid var(--border);border-radius:8px;margin-bottom:.6rem;background:#fff;overflow:hidden}
+.faq-q{padding:.9rem 1rem;font-size:.85rem;font-weight:600;display:flex;justify-content:space-between;cursor:pointer}
+.faq-q:hover{color:var(--red)}
+.open .faq-q{color:var(--red)}
+.faq-a{padding:0 1rem .9rem;font-size:.8rem;color:var(--gray);display:none}
+.open .faq-a{display:block}
+.open{border-color:var(--red)}
+
+.contact .grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.contact h3{font-family:'Playfair Display',serif;font-size:1.8rem;margin-bottom:.5rem}
+.contact > .grid > div > p{color:var(--gray);font-size:.9rem;margin-bottom:1.5rem}
+.info-row{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;font-size:.85rem}
+.info-row a{color:var(--red);font-weight:500}
+.info-icon{width:36px;height:36px;background:var(--cream);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--red);border:1px solid var(--border)}
+
+footer{background:var(--dark);color:rgba(255,255,255,.5);padding:2.5rem 0 1rem;font-size:.8rem}
+footer .grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem}
+footer .logo{color:#fff;margin-bottom:.5rem}
+footer p{line-height:1.6;color:rgba(255,255,255,.4)}
+footer h4{color:#fff;font-size:.8rem;margin-bottom:.75rem}
+footer a{display:block;color:rgba(255,255,255,.45);margin-bottom:.4rem}
+footer a:hover{color:#fff}
+footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:1.5rem;padding-top:1rem;display:flex;justify-content:space-between;color:rgba(255,255,255,.3)}
+
+.float{position:fixed;bottom:1.5rem;right:1.5rem;z-index:200;display:flex;flex-direction:column;gap:.5rem}
+.float a{display:flex;align-items:center;gap:.5rem;color:#fff;padding:.6rem 1rem;border-radius:50px;font-size:.8rem;font-weight:600;box-shadow:0 4px 15px rgba(0,0,0,.2)}
+.wa{background:#25D366}
+.ca{background:var(--red)}
+
+.toast{position:fixed;top:1rem;right:1rem;background:var(--green);color:#fff;padding:.75rem 1.25rem;border-radius:8px;font-size:.85rem;display:none;z-index:500}
+.toast.show{display:block}
+.toast.err{background:#dc2626}
+
+@media(max-width:768px){
+.hero .container{grid-template-columns:1fr}
+.nav-links{display:none}
+.row,.steps,footer .grid{grid-template-columns:1fr}
+.contact .grid{grid-template-columns:1fr}
+.hero h1{font-size:2.2rem}
+}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<div class="float">
+<a href="https://wa.me/17745788068?text=Hi%2C%20I%20need%20help%20with%20my%20Kenya%20eTA" class="wa" target="_blank">&#128172; WhatsApp</a>
+<a href="tel:+17745788068" class="ca">&#128222; Call</a>
+</div>
+
+<nav>
+<div class="container">
+<div class="logo"><span>K</span>KenyaVisaPro</div>
+<div class="nav-links">
+<a href="#services">Services</a>
+<a href="#how">How It Works</a>
+<a href="#faq">FAQ</a>
+<a href="#contact">Contact</a>
+<a href="#apply" class="nav-cta">Apply Now</a>
+</div>
+</div>
+</nav>
+
+<section class="hero">
+<div class="hero-bg"></div>
+<div class="hero-overlay"></div>
+<div class="container">
+<div>
+<div class="hero-label">&#9992; Official Kenya eTA Assistance</div>
+<h1>Your Gateway to<br>Magical <em>Kenya</em></h1>
+<p>Fast, secure Kenya Electronic Travel Authorization (eTA) processing. Standard in 24 hours — Express in just 8 hours.</p>
+<div class="hero-badges">
+<div class="hero-badge">&#128274; 100% Secure</div>
+<div class="hero-badge">&#9889; Express 8hr</div>
+<div class="hero-badge">&#128172; 24/7 Support</div>
+</div>
+<a href="#apply" class="hero-btn">Start Application &#8594;</a>
+<a href="#services" class="hero-outline">View Pricing</a>
+</div>
+<div class="price-card">
+<h3>&#9889; Quick Price Check</h3>
+<div class="price-row"><span class="l">Tourist eTA (24h)</span><span class="v red">$75</span></div>
+<div class="price-row"><span class="l">Business eTA (24h)</span><span class="v red">$75</span></div>
+<div class="price-row"><span class="l">Express Processing (8h)</span><span class="v red">$150</span></div>
+<div class="price-row"><span class="l">Family Group</span><span class="v">from $75/person</span></div>
+<div class="price-row"><span class="l">Processing Time</span><span class="v">8–24 hours</span></div>
+</div>
+</div>
+</section>
+
+<div class="trust">
+<div class="container">
+<div class="trust-item">&#128274; SSL-encrypted checkout</div>
+<div class="trust-item">&#128179; Stripe-verified payments</div>
+<div class="trust-item">&#128101; 15,000+ approved applications</div>
+<div class="trust-item">&#127758; 150+ countries served</div>
+<div class="trust-item">&#128337; 24/7 expert support</div>
+</div>
+</div>
+
+<section class="section apply" id="apply">
+<div class="container">
+<div class="section-header">
+<div class="label">Apply Now</div>
+<h2>Start Your Application</h2>
+<p>Fill in your details and upload your documents. We'll review everything and guide you through payment.</p>
+</div>
+<div class="form-box">
+<h3>Visa Application</h3>
+<p>All fields marked with * are required. We accept PDF, JPG, and PNG files.</p>
+<form id="visaForm" onsubmit="handleApp(event)">
+<div class="sec">
+<h4>&#128100; Personal Information</h4>
+<div class="row">
+<div class="field"><label>First Name *</label><input type="text" name="firstName" required></div>
+<div class="field"><label>Last Name *</label><input type="text" name="lastName" required></div>
+</div>
+<div class="row">
+<div class="field"><label>Email *</label><input type="email" name="email" required></div>
+<div class="field"><label>Phone *</label><input type="tel" name="phone" required></div>
+</div>
+<div class="row">
+<div class="field"><label>Nationality *</label><input type="text" name="nationality" placeholder="e.g. United States" required></div>
+<div class="field"><label>Passport Number *</label><input type="text" name="passportNumber" required></div>
+</div>
+</div>
+<div class="sec">
+<h4>&#9992; Travel Information</h4>
+<div class="row">
+<div class="field"><label>Visa Type *</label><select name="visaType" required><option value="">Select...</option><option>Tourist eTA - Standard ($75)</option><option>Business eTA - Standard ($75)</option><option>Family eTA - Standard ($75/person)</option><option>Express Processing ($150)</option></select></div>
+<div class="field"><label>Travel Date *</label><input type="date" name="travelDate" required></div>
+</div>
+<div class="field"><label>Purpose of Visit *</label><select name="purpose" required><option value="">Select...</option><option>Tourism / Holiday</option><option>Business</option><option>Visiting Family</option><option>Conference</option><option>Transit</option></select></div>
+</div>
+<div class="sec">
+<h4>&#128196; Required Documents</h4>
+<label class="file-box" onclick="document.getElementById('p1').click()">
+<input type="file" id="p1" onchange="showFile(this,'f1')">
+<strong>Passport Scan *</strong><span>Clear scan of your passport data page</span>
+</label>
+<div class="file-name" id="f1"></div>
+<label class="file-box" onclick="document.getElementById('p2').click()">
+<input type="file" id="p2" onchange="showFile(this,'f2')">
+<strong>Passport Photo *</strong><span>White background, recent photo</span>
+</label>
+<div class="file-name" id="f2"></div>
+<label class="file-box" onclick="document.getElementById('p3').click()">
+<input type="file" id="p3" onchange="showFile(this,'f3')">
+<strong>Flight Itinerary *</strong><span>Confirmed return/onward flight booking</span>
+</label>
+<div class="file-name" id="f3"></div>
+<label class="file-box" onclick="document.getElementById('p4').click()">
+<input type="file" id="p4" onchange="showFile(this,'f4')">
+<strong>Kenyan Host ID *</strong><span>ID of your Kenyan relative or host</span>
+</label>
+<div class="file-name" id="f4"></div>
+</div>
+<button type="submit" class="submit-btn" id="subBtn">Submit Application</button>
+</form>
+<div class="pay-box" id="payBox">
+<p><strong>&#9989; Application Submitted!</strong><br>We've received your details and documents. Our team will review within 24 hours.</p>
+<p><strong>Next step:</strong> Complete your payment to finalize.</p>
+<a href="https://buy.stripe.com/dRmbIU2L41Lm5Dm2it5ZC02" class="pay-btn" id="pay75" target="_blank">Pay $75 — Standard Processing</a>
+<a href="https://buy.stripe.com/eVq00c99s3Tu9TCe1b5ZC01" class="pay-btn" id="pay150" style="display:none;margin-top:.5rem" target="_blank">Pay $150 — Express Processing</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section services" id="services">
+<div class="container">
+<div class="section-header">
+<div class="label">Pricing</div>
+<h2>Simple, Transparent Pricing</h2>
+<p>All plans include document review, application submission, and email delivery of your approved eTA.</p>
+</div>
+<div class="grid">
+<div class="card hot">
+<div class="badge">Most Popular</div>
+<div style="font-size:2rem;margin-bottom:.25rem">&#9889;</div>
+<h3>Express Processing</h3>
+<div class="d">Approved in just 8 hours</div>
+<div class="price"><sup>$</sup>150</div>
+<div class="time">per person · 8-hour delivery</div>
+<ul><li>8-hour turnaround</li><li>Priority handling</li><li>24/7 support</li><li>Money-back guarantee</li></ul>
+<a href="#apply">Start Express Application &#8594;</a>
+</div>
+<div class="card">
+<div style="font-size:2rem;margin-bottom:.25rem">&#9992;</div>
+<h3>Tourist eTA</h3>
+<div class="d">90-day validity for tourism</div>
+<div class="price"><sup>$</sup>75</div>
+<div class="time">per person · 24-hour delivery</div>
+<ul><li>24-hour delivery</li><li>90-day validity</li><li>Single entry</li><li>Tourism & leisure</li></ul>
+<a href="#apply">Apply for Tourist eTA &#8594;</a>
+</div>
+<div class="card">
+<div style="font-size:2rem;margin-bottom:.25rem">&#128188;</div>
+<h3>Business eTA</h3>
+<div class="d">Meetings, conferences, commercial</div>
+<div class="price"><sup>$</sup>75</div>
+<div class="time">per person · 24-hour delivery</div>
+<ul><li>24-hour delivery</li><li>Business meetings</li><li>Conferences</li><li>Commercial visits</li></ul>
+<a href="#apply">Apply for Business eTA &#8594;</a>
+</div>
+<div class="card">
+<div style="font-size:2rem;margin-bottom:.25rem">&#128101;</div>
+<h3>Family Group</h3>
+<div class="d">Group applications for families</div>
+<div class="price"><sup>$</sup>75</div>
+<div class="time">per person · 24-hour delivery</div>
+<ul><li>Group processing</li><li>Simplified forms</li><li>Up to 10 applicants</li><li>Dedicated support</li></ul>
+<a href="#apply">Apply for Family eTA &#8594;</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="how">
+<div class="container">
+<div class="section-header">
+<div class="label">How It Works</div>
+<h2>5 Easy Steps</h2>
+<p>We handle the complex immigration process so you can focus on your journey.</p>
+</div>
+<div class="steps">
+<div class="step"><div class="num">01</div><h4>Fill Form</h4><p>Complete our application</p></div>
+<div class="step"><div class="num">02</div><h4>Upload Docs</h4><p>Passport, photo, flight, host ID</p></div>
+<div class="step"><div class="num">03</div><h4>Submit</h4><p>We review your application</p></div>
+<div class="step"><div class="num">04</div><h4>Pay</h4><p>Secure payment via Stripe</p></div>
+<div class="step"><div class="num">05</div><h4>Get eTA</h4><p>Receive approved visa by email</p></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="faq" style="background:var(--cream)">
+<div class="container">
+<div class="section-header">
+<div class="label">FAQ</div>
+<h2>Frequently Asked Questions</h2>
+</div>
+<div>
+<div class="faq-item open">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What is the Kenya eTA and who needs it? <span>&#8964;</span></div>
+<div class="faq-a">The Kenya Electronic Travel Authorization (eTA) replaced the traditional visa system on January 1, 2024. It is required for most foreign nationals entering Kenya.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How long does processing take? <span>&#8964;</span></div>
+<div class="faq-a">Standard processing takes 24 hours. Express Processing delivers your eTA in just 8 hours.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What documents do I need? <span>&#8964;</span></div>
+<div class="faq-a">Valid passport, recent passport photo, confirmed flight itinerary, and ID for your Kenyan host or relative.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How much does it cost? <span>&#8964;</span></div>
+<div class="faq-a">Standard processing is $75 per person. Express Processing (8 hours) is $150 per person.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Is the eTA single or multiple entry? <span>&#8964;</span></div>
+<div class="faq-a">Single-entry, valid for 90 days. Re-entry from EAC countries is covered within the validity period.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section contact" id="contact">
+<div class="container">
+<div class="section-header">
+<div class="label">Contact</div>
+<h2>Get in Touch</h2>
+</div>
+<div class="grid">
+<div>
+<h3>Need Help? We're Here.</h3>
+<p>Our Kenya immigration experts are available 24/7 to assist you.</p>
+<div class="info-row"><div class="info-icon">&#128222;</div><div><strong>Phone (24/7)</strong><br><a href="tel:+17745788068">+1 (774) 578-8068</a></div></div>
+<div class="info-row"><div class="info-icon">&#128231;</div><div><strong>Email</strong><br><a href="mailto:info@kenyavisapro.com">info@kenyavisapro.com</a></div></div>
+<div class="info-row"><div class="info-icon">&#128205;</div><div><strong>Address</strong><br>33 Winfield St, Worcester, MA</div></div>
+<div class="info-row"><div class="info-icon">&#128172;</div><div><strong>WhatsApp</strong><br><a href="https://wa.me/17745788068" target="_blank">+1 (774) 578-8068</a></div></div>
+</div>
+<div class="form-box">
+<h4>Send a Message</h4>
+<form onsubmit="handleContact(event)">
+<div class="row">
+<div class="field"><label>Name *</label><input type="text" name="name" required></div>
+<div class="field"><label>Email *</label><input type="email" name="email" required></div>
+</div>
+<div class="field"><label>Subject *</label><select name="subject" required><option value="">Select...</option><option>General Question</option><option>Visa Application Help</option><option>Document Requirements</option><option>Express Processing</option><option>Other</option></select></div>
+<div class="field"><label>Message *</label><textarea name="message" rows="3" required></textarea></div>
+<button type="submit" class="submit-btn" id="cBtn">Send Message</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<div class="grid">
+<div>
+<div class="logo"><span>K</span>KenyaVisaPro</div>
+<p>Your trusted partner for Kenya Electronic Travel Authorization (eTA) applications. Fast, secure, and expert-assisted visa processing.</p>
+</div>
+<div><h4>Services</h4><a href="#apply">Express Processing</a><a href="#apply">Tourist eTA</a><a href="#apply">Business eTA</a><a href="#apply">Family Groups</a></div>
+<div><h4>Information</h4><a href="#how">How It Works</a><a href="#faq">FAQ</a><a href="#services">Pricing</a></div>
+<div><h4>Support</h4><a href="tel:+17745788068">+1 (774) 578-8068</a><a href="mailto:info@kenyavisapro.com">info@kenyavisapro.com</a><a href="https://wa.me/17745788068" target="_blank">WhatsApp Chat</a></div>
+</div>
+<div class="bottom">
+<span>&copy; 2025 KenyaVisaPro. All rights reserved.</span>
+<span>Not affiliated with the Government of Kenya.</span>
+</div>
+</div>
+</footer>
+
+<script>
+function toast(msg,err){var t=document.getElementById('toast');t.textContent=msg;t.className='toast'+(err?' err':'')+' show';setTimeout(function(){t.classList.remove('show')},4000)}
+function showFile(input,id){var d=document.getElementById(id);if(input.files&&input.files[0])d.textContent=input.files[0].name}
+
+function handleApp(e){
+e.preventDefault();
+var btn=document.getElementById('subBtn'),form=e.target,v=form.visaType.value;
+btn.disabled=true;btn.textContent='Uploading...';
+var fd=new FormData();
+fd.append('name',form.firstName.value+' '+form.lastName.value);
+fd.append('email',form.email.value);
+fd.append('phone',form.phone.value||'');
+fd.append('visaType',v);
+fd.append('nationality',form.nationality.value);
+fd.append('passportNumber',form.passportNumber.value);
+fd.append('travelDate',form.travelDate.value);
+fd.append('purpose',form.purpose.value);
+fd.append('_subject','New Kenya eTA Application from '+form.firstName.value);
+var ids=['p1','p2','p3','p4'],names=['Passport Scan','Passport Photo','Flight Itinerary','Kenyan Host ID'];
+for(var i=0;i<ids.length;i++){var f=document.getElementById(ids[i]).files[0];if(f)fd.append(names[i],f)}
+fetch('https://formspree.io/f/mjgqvlqb',{method:'POST',body:fd,headers:{'Accept':'application/json'}})
+.then(function(r){if(!r.ok)throw new Error('fail');return r.json()})
+.then(function(){
+form.style.display='none';
+document.getElementById('payBox').classList.add('show');
+if(v.indexOf('Express')!==-1){document.getElementById('pay75').style.display='none';document.getElementById('pay150').style.display='inline-flex'}
+toast('Application submitted! Please complete payment.')
+})
+.catch(function(){toast('Failed. Call +1 (774) 578-8068',true);btn.disabled=false;btn.textContent='Submit Application'})
+}
+
+function handleContact(e){
+e.preventDefault();
+var btn=document.getElementById('cBtn'),form=e.target;
+btn.disabled=true;btn.textContent='Sending...';
+var data={name:form.name.value,email:form.email.value,subject:form.subject.value,message:form.message.value};
+fetch('https://formspree.io/f/mjgqvlqb',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(data)})
+.then(function(r){if(!r.ok)throw new Error('fail');toast('Message sent!');form.reset()})
+.catch(function(){toast('Failed. Call +1 (774) 578-8068',true)})
+.finally(function(){btn.disabled=false;btn.textContent='Send Message'})
+}
+</script>
+</body>
+</html>
